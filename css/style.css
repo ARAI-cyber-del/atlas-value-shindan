@@ -112,14 +112,26 @@ h1, h2, h3, h4 {
 .brand img.mark { height: 55px; width: auto; }
 .brand img.wordmark { height: 132px; width: auto; }
 
-nav.main-nav { display: flex; align-items: center; gap: 40px; }
+nav.main-nav { display: flex; align-items: center; gap: 22px; flex-shrink: 0; }
 nav.main-nav a {
   color: var(--ink);
-  font-size: 14.5px;
-  letter-spacing: 0.06em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   position: relative;
   padding: 6px 0;
+  white-space: nowrap;
   transition: color .25s ease;
+}
+@media (max-width: 1280px) {
+  nav.main-nav { gap: 20px; }
+  nav.main-nav a { font-size: 13.5px; letter-spacing: 0.04em; }
+  .brand img.wordmark { height: 118px; }
+}
+@media (max-width: 1080px) {
+  nav.main-nav { gap: 14px; }
+  nav.main-nav a { font-size: 13px; letter-spacing: 0.02em; }
+  .nav-cta { padding: 8px 14px !important; font-size: 12.5px !important; }
+  .brand img.wordmark { height: 96px; }
 }
 nav.main-nav a:hover { color: var(--gold); }
 nav.main-nav a.current { color: var(--gold); }
