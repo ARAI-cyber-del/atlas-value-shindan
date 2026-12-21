@@ -125,7 +125,6 @@ nav.main-nav a {
 @media (max-width: 1280px) {
   nav.main-nav { gap: 20px; }
   nav.main-nav a { font-size: 13.5px; letter-spacing: 0.04em; }
-  .brand img.wordmark { height: 118px; }
 }
 @media (max-width: 1080px) {
   nav.main-nav { gap: 14px; }
@@ -151,7 +150,29 @@ nav.main-nav a.current::after {
 }
 .nav-cta:hover { background: var(--gold); color: var(--navy-deep) !important; }
 
-.nav-toggle { display: none; }
+.nav-toggle {
+  display: none;
+  width: 46px; height: 46px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-toggle span {
+  display: block;
+  width: 26px; height: 2px;
+  background: var(--ink);
+  border-radius: 1px;
+  transition: transform .25s ease, opacity .2s ease;
+}
+.site-header.nav-open .nav-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.site-header.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.site-header.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
 /* ===== Hero ===== */
 .hero {
@@ -864,7 +885,34 @@ footer.site-footer {
 
 /* ===== Responsive ===== */
 @media (max-width: 960px) {
-  nav.main-nav { display: none; }
+  .nav-toggle { display: flex; }
+  nav.main-nav {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #faf8f2;
+    border-bottom: 1px solid rgba(25, 23, 18, 0.12);
+    box-shadow: 0 12px 24px rgba(10, 18, 32, 0.14);
+    padding: 4px 0 18px;
+  }
+  .site-header.nav-open nav.main-nav { display: flex; }
+  nav.main-nav a {
+    padding: 15px 28px;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(25, 23, 18, 0.07);
+  }
+  nav.main-nav a.current { box-shadow: inset 3px 0 0 var(--gold); }
+  nav.main-nav a.current::after { display: none; }
+  nav.main-nav a.nav-cta {
+    margin: 16px 28px 0;
+    padding: 13px 16px !important;
+    font-size: 15px !important;
+    text-align: center;
+  }
   .service-detail .feature-grid { grid-template-columns: 1fr; }
   .detail-list { grid-template-columns: 1fr; }
   .page-hero-grid { grid-template-columns: 1fr; gap: 32px; }
