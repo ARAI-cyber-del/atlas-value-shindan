@@ -92,8 +92,18 @@ function onYouTubeIframeAPIReady() {
       index: 0,
       cc_load_policy: 0,
       rel: 0
+    },
+    events: {
+      onReady: hideCaptions,
+      onStateChange: hideCaptions
     }
   });
+}
+/* 動画に字幕を焼き込み済みのため、YouTubeの自動字幕を表示しない */
+function hideCaptions() {
+  if (!ytPlayer || typeof ytPlayer.unloadModule !== 'function') return;
+  try { ytPlayer.unloadModule('captions'); } catch (e) {}
+  try { ytPlayer.unloadModule('cc'); } catch (e) {}
 }
 (function () {
   var buttons = document.querySelectorAll('.episode-btn');
