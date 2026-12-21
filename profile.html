@@ -6,7 +6,7 @@
 <title>プロフィール | Atlas Value</title>
 <meta name="description" content="Atlas Value代表 新井義信のプロフィール。40年以上の商品開発経験と、目利き力の原点となった気づきをご紹介します。">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body>
 
@@ -16,7 +16,7 @@
       <img src="images/logo-mark-dark.png" alt="Atlas Value" class="mark">
       <img src="images/logo-wordmark-sans-dark.png" alt="Atlas Value" class="wordmark">
     </a>
-    <nav class="main-nav">
+    <nav class="main-nav" id="site-nav">
       <a href="index.html">トップ</a>
       <a href="service.html">サービス</a>
       <a href="fee.html">料金</a>
@@ -25,8 +25,25 @@
       <a href="profile.html" class="current">プロフィール</a>
       <a href="contact.html#form" class="nav-cta">お問い合わせ</a>
     </nav>
+    <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   </div>
 </header>
+<script>
+(function () {
+  var h = document.querySelector('.site-header');
+  var b = h && h.querySelector('.nav-toggle');
+  if (!b) return;
+  function setOpen(o) {
+    h.classList.toggle('nav-open', o);
+    b.setAttribute('aria-expanded', o ? 'true' : 'false');
+    b.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  b.addEventListener('click', function () { setOpen(!h.classList.contains('nav-open')); });
+  h.querySelectorAll('nav.main-nav a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+})();
+</script>
 
 <section class="profile-page-hero-photo">
   <div class="profile-page-hero-photo-img" role="img" aria-label="黒い岩の中に輝くダイヤモンド、価値の種を見出す象徴"></div>
@@ -114,6 +131,7 @@
         <h5>SITE MAP</h5>
         <a href="index.html">トップ</a>
         <a href="service.html">サービス</a>
+        <a href="fee.html">料金</a>
         <a href="results.html">実績</a>
         <a href="videos.html">エピソード</a>
         <a href="profile.html">プロフィール</a>
