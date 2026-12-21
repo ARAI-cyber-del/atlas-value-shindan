@@ -7,6 +7,25 @@
 <meta name="description" content="Atlas Valueへのお問い合わせ・ご相談はこちらから。商品開発の課題や診断のご依頼など、お気軽にご連絡ください。">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="css/style.css?v=28">
+<style>
+.contact-form .topic-select {
+  width: 100%;
+  border: 1px solid var(--cream-dim);
+  background-color: var(--cream);
+  padding: 14px 44px 14px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9a227' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+.contact-form .topic-select:focus { outline: none; border-color: var(--gold); }
+</style>
 </head>
 <body>
 
@@ -124,6 +143,20 @@
         </div>
 
         <div class="field">
+          <label for="topic">ご相談の種類<span class="opt">任意</span></label>
+          <select id="topic" name="topic" class="topic-select">
+            <option value="">選択してください</option>
+            <option value="まず話を聞いてほしい">まず話を聞いてほしい（種類が決まっていない）</option>
+            <option value="一言アドバイスがほしい">一言アドバイスがほしい</option>
+            <option value="スポット相談">スポット相談</option>
+            <option value="緊急のご相談">緊急のご相談</option>
+            <option value="月次診断・継続的な相談">月次診断・継続的な相談</option>
+            <option value="研修・講演">研修・講演</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+
+        <div class="field">
           <label for="message">ご相談内容<span class="req">必須</span></label>
           <textarea id="message" name="message" required placeholder="現在の課題や、ご相談したい内容をお書きください。内容が固まっていなくても構いません。"></textarea>
         </div>
@@ -132,6 +165,22 @@
           <button type="submit" class="btn btn-solid">送信する</button>
         </div>
       </form>
+      <script>
+      (function () {
+        var form = document.querySelector('.contact-form');
+        if (!form) return;
+        form.addEventListener('submit', function () {
+          var t = form.querySelector('#topic');
+          var m = form.querySelector('#message');
+          if (!t || !m) return;
+          // 戻る操作などで二重に付かないよう、先頭の「【ご相談の種類】…」を一度取り除く
+          m.value = m.value.replace(/^【ご相談の種類】[^\n]*\n\n/, '');
+          if (t.value) {
+            m.value = '【ご相談の種類】' + t.value + '\n\n' + m.value;
+          }
+        });
+      })();
+      </script>
     </div>
 
     <div class="contact-methods">
